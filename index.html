@@ -1,1 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <title>BrainDump</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f0ff;
+            color: #29233d;
+            min-height: 100vh;
+        }
+
+        header {
+            background: #6c4cc2;
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 36px;
+        }
+
+        header p {
+            margin-top: 8px;
+            opacity: 0.9;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 900px;
+            margin: 30px auto;
+        }
+
+        .dump-box {
+            background: white;
+            padding: 25px;
+            border-radius: 18px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .dump-box h2 {
+            margin-bottom: 15px;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 130px;
+            padding: 15px;
+            border: 2px solid #d8d0f0;
+            border-radius: 12px;
+            resize: vertical;
+            font-size: 16px;
+            font-family: inherit;
+            outline: none;
+        }
+
+        textarea:focus {
+            border-color: #6c4cc2;
+        }
+
+        button {
+            border: none;
+            border-radius: 10px;
+            padding: 12px 20px;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .add-button {
+            background: #6c4cc2;
+            color: white;
+            margin-top: 12px;
+        }
+
+        .add-button:hover {
+            background: #5739a5;
+        }
+
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+            margin-top: 25px;
+        }
+
+        .category {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            min-height: 120px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+        }
+
+        .category h3 {
+            margin-bottom: 12px;
+        }
+
+        .thought {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #f6f3ff;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            gap: 10px;
+        }
+
+        .thought span {
+            word-break: break-word;
+        }
+
+        .delete-button {
+            background: #eee8ff;
+            color: #6c4cc2;
+            padding: 6px 10px;
+            flex-shrink: 0;
+        }
+
+        .delete-button:hover {
+            background: #e1d8ff;
+        }
+
+        .empty {
+            color: #888;
+            font-size: 14px;
+        }
+
+        @media (max-width: 650px) {
+            .categories {
+                grid-template-columns: 1fr;
+            }
+
+            header h1 {
+                font-size: 30px;
+            }
+
+            .container {
+                width: 94%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>🧠 BrainDump</h1>
+    <p>Get it out of your head. Get it organized.</p>
+</header>
+
+<div class="container">
+
+    <div class="dump-box">
+        <h2>What's on your mind?</h2>
+
+        <textarea
+            id="thoughtInput"
+            placeholder="Type anything... a task, idea, reminder, shopping item, school thought..."
+        ></textarea>
+
+        <button class="add-button" onclick="addThought()">
+            + Add Thought
+        </button>
+    </div>
+
+    <div class="categories">
+
+        <div class="category">
+            <h3>📝 Tasks</h3>
+            <div id="taskList"></div>
+        </div>
+
+        <div class="category">
+            <h3>🛒 Shopping</h3>
+            <div id="shoppingList"></div>
+        </div>
+
+        <div class="category">
+            <h3>💡 Ideas</h3>
+            <div id="ideaList"></div>
+        </div>
+
+        <div class="category">
+            <h3>📅 Reminders</h3>
+            <div id="reminderList"></div>
+        </div>
+
+        <div class="category">
+            <h3>📚 School</h3>
+            <div id="schoolList"></div>
+        </div>
+
+        <div class="category">
+            <h3>📌 Notes</h3>
+            <div id="noteList"></div>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+let thoughts = JSON.parse(localStorage.getItem("brainDumpThoughts")) || [];
+
+
+function addThought() {
+
+    const input = document.getElementById("thoughtInput");
+
+    const text = input.value.trim();
+
+    if (text === "") {
+        return;
+    }
+
+    const thought = {
+        id: Date.now(),
+        text: text,
+        category: categorize(text)
+    };
+
+    thoughts.push(thought);
+
+    saveThoughts();
+
+    input.value = "";
+
+    displayThoughts();
+}
+
+
+function categorize(text) {
+
+    const lower = text.toLowerCase();
+
+    if (
+        lower.includes("buy") ||
+        lower.includes("shopping") ||
+        lower.includes("need to get") ||
+        lower.includes("purchase")
+    ) {
+        return "shopping";
+    }
+
+    if (
+        lower.includes("idea") ||
+        lower.includes("app") ||
+        lower.includes("maybe") ||
+        lower.includes("create") ||
+        lower.includes("build")
+    ) {
+        return "ideas";
+    }
+
+    if (
+        lower.includes("school") ||
+        lower.includes("homework") ||
+        lower.includes("assignment") ||
+        lower.includes("test") ||
+        lower.includes("exam") ||
+        lower.includes("project")
+    ) {
+        return "school";
+    }
+
+    if (
+        lower.includes("tomorrow") ||
+        lower.includes("friday") ||
+        lower.includes("monday") ||
+        lower.includes("tuesday") ||
+        lower.includes("wednesday") ||
+        lower.includes("thursday") ||
+        lower.includes("saturday") ||
+        lower.includes("sunday") ||
+        lower.includes("remind")
+    ) {
+        return "reminders";
+    }
+
+    if (
+        lower.includes("need to") ||
+        lower.includes("finish") ||
+        lower.includes("do ") ||
+        lower.includes("complete") ||
+        lower.includes("remember to")
+    ) {
+        return "tasks";
+    }
+
+    return "notes";
+}
+
+
+function saveThoughts() {
+    localStorage.setItem(
+        "brainDumpThoughts",
+        JSON.stringify(thoughts)
+    );
+}
+
+
+function displayThoughts() {
+
+    const lists = {
+        tasks: document.getElementById("taskList"),
+        shopping: document.getElementById("shoppingList"),
+        ideas: document.getElementById("ideaList"),
+        reminders: document.getElementById("reminderList"),
+        school: document.getElementById("schoolList"),
+        notes: document.getElementById("noteList")
+    };
+
+    Object.values(lists).forEach(list => {
+        list.innerHTML = "";
+    });
+
+    const emptyMessages = {
+        tasks: "No tasks yet.",
+        shopping: "No shopping items yet.",
+        ideas: "No ideas yet.",
+        reminders: "No reminders yet.",
+        school: "No school items yet.",
+        notes: "No notes yet."
+    };
+
+    Object.keys(lists).forEach(category => {
+
+        const categoryThoughts =
+            thoughts.filter(thought => thought.category === category);
+
+        if (categoryThoughts.length === 0) {
+
+            const empty = document.createElement("p");
+
+            empty.className = "empty";
+
+            empty.textContent = emptyMessages[category];
+
+            lists[category].appendChild(empty);
+
+        } else {
+
+            categoryThoughts.forEach(thought => {
+
+                const div = document.createElement("div");
+
+                div.className = "thought";
+
+                const span = document.createElement("span");
+
+                span.textContent = thought.text;
+
+                const button = document.createElement("button");
+
+                button.textContent = "Delete";
+
+                button.className = "delete-button";
+
+                button.onclick = () => deleteThought(thought.id);
+
+                div.appendChild(span);
+                div.appendChild(button);
+
+                lists[category].appendChild(div);
+            });
+        }
+    });
+}
+
+
+function deleteThought(id) {
+
+    thoughts = thoughts.filter(thought => thought.id !== id);
+
+    saveThoughts();
+
+    displayThoughts();
+}
+
+
+displayThoughts();
+
+</script>
+
+</body>
+</html>
