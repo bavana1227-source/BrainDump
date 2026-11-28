@@ -1,2169 +1,1457 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>BrainDump</title>
-
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        :root {
-            --bg: #f3f0ff;
-            --card: #ffffff;
-            --text: #29233d;
-            --muted: #77718a;
-            --primary: #6c4cc2;
-            --primary-dark: #5436a4;
-            --soft: #f1edff;
-            --border: #ddd5f5;
-            --danger: #d9534f;
-        }
-
-        body.dark {
-            --bg: #171525;
-            --card: #242137;
-            --text: #f5f2ff;
-            --muted: #b9b3c9;
-            --primary: #9676e8;
-            --primary-dark: #7959ce;
-            --soft: #302a47;
-            --border: #49415f;
-        }
-
-        body {
-            font-family: Arial, sans-serif;
-            background: var(--bg);
-            color: var(--text);
-            min-height: 100vh;
-            transition: 0.3s;
-        }
-
-        /* HEADER */
-
-        header {
-            background: linear-gradient(135deg, #6c4cc2, #8b68df);
-            color: white;
-            padding: 35px 20px;
-            text-align: center;
-        }
-
-        header h1 {
-            font-size: 42px;
-            margin-bottom: 8px;
-        }
-
-        header p {
-            font-size: 17px;
-            opacity: 0.95;
-        }
-
-        /* TOP BAR */
-
-        .top-bar {
-            max-width: 1000px;
-            margin: 20px auto 0;
-            padding: 0 20px;
-
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 15px;
-        }
-
-        .stats {
-            color: var(--muted);
-            font-size: 14px;
-        }
-
-        .theme-button {
-            background: var(--card);
-            color: var(--text);
-            border: 2px solid var(--border);
-            border-radius: 10px;
-            padding: 9px 14px;
-            cursor: pointer;
-        }
-
-        /* MAIN */
-
-        .container {
-            width: 90%;
-            max-width: 1000px;
-            margin: 25px auto 60px;
-        }
-
-        /* BRAIN DUMP */
-
-        .dump-box {
-            background: var(--card);
-            padding: 30px;
-            border-radius: 22px;
-            box-shadow: 0 10px 30px rgba(60, 40, 100, 0.10);
-        }
-
-        .dump-box h2 {
-            font-size: 24px;
-            margin-bottom: 15px;
-        }
-
-        textarea {
-            width: 100%;
-            min-height: 150px;
-            padding: 17px;
-
-            border: 2px solid var(--border);
-            border-radius: 14px;
-
-            resize: vertical;
-
-            font-size: 16px;
-            font-family: inherit;
-
-            background: var(--card);
-            color: var(--text);
-
-            outline: none;
-        }
-
-        textarea:focus {
-            border-color: var(--primary);
-        }
-
-        .add-button {
-            background: var(--primary);
-            color: white;
-            border: none;
-
-            margin-top: 13px;
-
-            padding: 13px 22px;
-
-            border-radius: 11px;
-
-            font-size: 15px;
-
-            cursor: pointer;
-
-            transition: 0.2s;
-        }
-
-        .add-button:hover {
-            background: var(--primary-dark);
-            transform: translateY(-1px);
-        }
-
-        /* SEARCH */
-
-        .search-box {
-            margin-top: 22px;
-        }
-
-        .search-box input {
-            width: 100%;
-            padding: 14px 17px;
-
-            border-radius: 12px;
-            border: 2px solid var(--border);
-
-            background: var(--card);
-            color: var(--text);
-
-            font-size: 15px;
-            outline: none;
-        }
-
-        .search-box input:focus {
-            border-color: var(--primary);
-        }
-
-        /* CATEGORIES */
-
-        .categories {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-
-            gap: 20px;
-
-            margin-top: 25px;
-        }
-
-        .category {
-            background: var(--card);
-
-            padding: 22px;
-
-            border-radius: 18px;
-
-            min-height: 145px;
-
-            box-shadow: 0 6px 20px rgba(60, 40, 100, 0.07);
-
-            border: 1px solid transparent;
-
-            position: relative;
-        }
-
-        .category:hover {
-            border-color: var(--border);
-        }
-
-        .category-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 10px;
-
-            margin-bottom: 15px;
-        }
-
-        .category-header h3 {
-            font-size: 18px;
-        }
-
-        .category-menu {
-            background: transparent;
-            border: none;
-            color: var(--muted);
-
-            font-size: 20px;
-
-            cursor: pointer;
-
-            padding: 4px 8px;
-
-            border-radius: 8px;
-        }
-
-        .category-menu:hover {
-            background: var(--soft);
-            color: var(--text);
-        }
-
-        /* CATEGORY POPUP */
-
-        .category-actions {
-            display: none;
-
-            position: absolute;
-
-            right: 20px;
-            top: 55px;
-
-            z-index: 20;
-
-            background: var(--card);
-
-            border: 1px solid var(--border);
-
-            border-radius: 10px;
-
-            padding: 6px;
-
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
-        }
-
-        .category-actions.show {
-            display: block;
-        }
-
-        .category-actions button {
-            display: block;
-
-            width: 150px;
-
-            text-align: left;
-
-            border: none;
-
-            background: transparent;
-
-            color: var(--text);
-
-            padding: 9px 10px;
-
-            border-radius: 7px;
-
-            cursor: pointer;
-        }
-
-        .category-actions button:hover {
-            background: var(--soft);
-        }
-
-        .category-actions .danger {
-            color: var(--danger);
-        }
-
-        /* THOUGHT */
-
-        .thought {
-            display: flex;
-
-            justify-content: space-between;
-            align-items: center;
-
-            gap: 10px;
-
-            background: var(--soft);
-
-            padding: 12px;
-
-            border-radius: 11px;
-
-            margin-bottom: 9px;
-
-            animation: appear 0.2s ease;
-        }
-
-        @keyframes appear {
-            from {
-                opacity: 0;
-                transform: translateY(5px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .thought-content {
-            flex: 1;
-        }
-
-        .thought-text {
-            word-break: break-word;
-            line-height: 1.4;
-        }
-
-        .completed .thought-text {
-            text-decoration: line-through;
-            opacity: 0.55;
-        }
-
-        .actions {
-            display: flex;
-            gap: 5px;
-        }
-
-        .small-button {
-            border: none;
-
-            background: transparent;
-
-            color: var(--primary);
-
-            padding: 6px 8px;
-
-            border-radius: 7px;
-
-            cursor: pointer;
-
-            font-size: 13px;
-        }
-
-        .small-button:hover {
-            background: rgba(108, 76, 194, 0.12);
-        }
-
-        .delete {
-            color: var(--danger);
-        }
-
-        .empty {
-            color: var(--muted);
-            font-size: 14px;
-        }
-
-        /* ADD CATEGORY */
-
-        .add-category-card {
-            background: var(--card);
-
-            border: 2px dashed var(--border);
-
-            border-radius: 18px;
-
-            min-height: 145px;
-
-            display: flex;
-
-            align-items: center;
-
-            justify-content: center;
-
-            cursor: pointer;
-
-            transition: 0.2s;
-        }
-
-        .add-category-card:hover {
-            border-color: var(--primary);
-            background: var(--soft);
-        }
-
-        .add-category-card button {
-            background: transparent;
-            border: none;
-
-            color: var(--primary);
-
-            font-size: 16px;
-
-            font-weight: bold;
-
-            cursor: pointer;
-        }
-
-        /* MODAL */
-
-        .modal {
-            display: none;
-
-            position: fixed;
-
-            z-index: 1000;
-
-            left: 0;
-            top: 0;
-
-            width: 100%;
-            height: 100%;
-
-            background: rgba(20, 15, 35, 0.65);
-
-            align-items: center;
-            justify-content: center;
-
-            padding: 20px;
-        }
-
-        .modal.show {
-            display: flex;
-        }
-
-        .modal-content {
-            width: 100%;
-            max-width: 500px;
-
-            background: var(--card);
-
-            color: var(--text);
-
-            border-radius: 20px;
-
-            padding: 28px;
-
-            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.25);
-
-            animation: modalAppear 0.2s ease;
-        }
-
-        @keyframes modalAppear {
-            from {
-                opacity: 0;
-                transform: scale(0.95);
-            }
-
-            to {
-                opacity: 1;
-                transform: scale(1);
-            }
-        }
-
-        .modal-content h2 {
-            margin-bottom: 20px;
-        }
-
-        .modal-input {
-            width: 100%;
-
-            padding: 13px;
-
-            border: 2px solid var(--border);
-
-            border-radius: 10px;
-
-            background: var(--card);
-
-            color: var(--text);
-
-            font-size: 15px;
-
-            outline: none;
-        }
-
-        .modal-input:focus {
-            border-color: var(--primary);
-        }
-
-        .modal-label {
-            display: block;
-
-            margin-top: 17px;
-
-            margin-bottom: 7px;
-
-            font-size: 14px;
-
-            font-weight: bold;
-        }
-
-        .modal-buttons {
-            display: flex;
-
-            justify-content: flex-end;
-
-            gap: 10px;
-
-            margin-top: 22px;
-        }
-
-        .cancel-button,
-        .save-button {
-            padding: 11px 18px;
-
-            border-radius: 9px;
-
-            border: none;
-
-            cursor: pointer;
-
-            font-size: 14px;
-        }
-
-        .cancel-button {
-            background: var(--soft);
-            color: var(--text);
-        }
-
-        .save-button {
-            background: var(--primary);
-            color: white;
-        }
-
-        .save-button:hover {
-            background: var(--primary-dark);
-        }
-
-        /* FOOTER */
-
-        footer {
-            text-align: center;
-            color: var(--muted);
-            font-size: 13px;
-            margin-top: 35px;
-        }
-
-        /* MOBILE */
-
-        @media (max-width: 700px) {
-
-            header h1 {
-                font-size: 32px;
-            }
-
-            .container {
-                width: 94%;
-            }
-
-            .categories {
-                grid-template-columns: 1fr;
-            }
-
-            .top-bar {
-                padding: 0 15px;
-            }
-
-            .dump-box {
-                padding: 20px;
-            }
-
-            .thought {
-                align-items: flex-start;
-            }
-
-            .actions {
-                flex-direction: column;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>BrainDump</title>
+
+<!-- PWA -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#7c3aed">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="BrainDump">
+
+<style>
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #f5f0ff, #eee8ff);
+    color: #222;
+    min-height: 100vh;
+    transition: 0.3s;
+}
+
+body.dark {
+    background: #15121f;
+    color: #f5f5f5;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 30px 20px 60px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.logo {
+    font-size: 32px;
+    font-weight: bold;
+    color: #7c3aed;
+}
+
+.subtitle {
+    color: #777;
+    margin-top: 5px;
+}
+
+.dark .subtitle {
+    color: #aaa;
+}
+
+.header-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+    border-radius: 10px;
+    padding: 10px 15px;
+    font-size: 14px;
+}
+
+.icon-btn {
+    background: white;
+    font-size: 18px;
+}
+
+.dark .icon-btn {
+    background: #292333;
+    color: white;
+}
+
+textarea {
+    width: 100%;
+    min-height: 130px;
+    padding: 18px;
+    border-radius: 15px;
+    border: 2px solid #ddd;
+    font-size: 16px;
+    resize: vertical;
+    outline: none;
+}
+
+textarea:focus {
+    border-color: #7c3aed;
+}
+
+.dark textarea {
+    background: #211c2c;
+    color: white;
+    border-color: #40364f;
+}
+
+.dump-section {
+    background: white;
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+    margin-bottom: 25px;
+}
+
+.dark .dump-section {
+    background: #211c2c;
+}
+
+.add-thought {
+    margin-top: 12px;
+    background: #7c3aed;
+    color: white;
+    font-weight: bold;
+    width: 100%;
+    padding: 13px;
+}
+
+.add-thought:hover {
+    background: #6d28d9;
+}
+
+.search {
+    width: 100%;
+    padding: 13px 16px;
+    border-radius: 12px;
+    border: 2px solid #ddd;
+    margin-bottom: 20px;
+    outline: none;
+}
+
+.dark .search {
+    background: #211c2c;
+    color: white;
+    border-color: #40364f;
+}
+
+.stats {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+}
+
+.stat {
+    background: white;
+    border-radius: 15px;
+    padding: 15px 20px;
+    flex: 1;
+    min-width: 120px;
+}
+
+.dark .stat {
+    background: #211c2c;
+}
+
+.stat-number {
+    font-size: 25px;
+    font-weight: bold;
+    color: #7c3aed;
+}
+
+.stat-label {
+    color: #777;
+    font-size: 13px;
+}
+
+.dark .stat-label {
+    color: #aaa;
+}
+
+.categories {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 18px;
+}
+
+.category {
+    background: white;
+    border-radius: 18px;
+    padding: 18px;
+    min-height: 180px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+}
+
+.dark .category {
+    background: #211c2c;
+}
+
+.category-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.category-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.category-menu {
+    background: transparent;
+    font-size: 20px;
+    padding: 3px 7px;
+}
+
+.thought {
+    background: #f5f0ff;
+    border-radius: 12px;
+    padding: 13px;
+    margin-bottom: 10px;
+}
+
+.dark .thought {
+    background: #30283d;
+}
+
+.thought-text {
+    margin-bottom: 8px;
+    line-height: 1.4;
+}
+
+.thought.done .thought-text {
+    text-decoration: line-through;
+    opacity: 0.55;
+}
+
+.thought-actions {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.small-btn {
+    font-size: 12px;
+    padding: 6px 9px;
+    background: white;
+}
+
+.dark .small-btn {
+    background: #40364f;
+    color: white;
+}
+
+.reminder {
+    font-size: 12px;
+    color: #7c3aed;
+    margin: 7px 0;
+}
+
+.empty {
+    color: #999;
+    font-size: 13px;
+    text-align: center;
+    padding: 25px 10px;
+}
+
+.add-category {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 180px;
+    border: 2px dashed #c4b5fd;
+    border-radius: 18px;
+    cursor: pointer;
+    color: #7c3aed;
+    font-weight: bold;
+}
+
+.add-category:hover {
+    background: rgba(124,58,237,0.05);
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 1000;
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-box {
+    background: white;
+    width: 100%;
+    max-width: 430px;
+    border-radius: 18px;
+    padding: 25px;
+}
+
+.dark .modal-box {
+    background: #211c2c;
+    color: white;
+}
+
+.modal-box h2 {
+    margin-bottom: 20px;
+}
+
+.modal-box label {
+    display: block;
+    margin: 12px 0 6px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.modal-box input,
+.modal-box select {
+    width: 100%;
+    padding: 11px;
+    border-radius: 9px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+}
+
+.dark .modal-box input,
+.dark .modal-box select {
+    background: #30283d;
+    color: white;
+    border-color: #50445f;
+}
+
+.modal-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.primary {
+    background: #7c3aed;
+    color: white;
+    flex: 1;
+}
+
+.secondary {
+    background: #ddd;
+    flex: 1;
+}
+
+.dark .secondary {
+    background: #40364f;
+    color: white;
+}
+
+.danger {
+    background: #ef4444;
+    color: white;
+}
+
+.category-menu-popup {
+    position: absolute;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    padding: 7px;
+    z-index: 20;
+}
+
+.dark .category-menu-popup {
+    background: #30283d;
+}
+
+.category-menu-popup button {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: transparent;
+}
+
+.category-menu-popup button:hover {
+    background: #eee;
+}
+
+.dark .category-menu-popup button:hover {
+    background: #40364f;
+}
+
+@media (max-width: 600px) {
+    .container {
+        padding: 20px 13px 50px;
+    }
+
+    .logo {
+        font-size: 27px;
+    }
+
+    header {
+        align-items: flex-start;
+    }
+
+    .categories {
+        grid-template-columns: 1fr;
+    }
+}
+
+</style>
 </head>
-
 
 <body>
 
+<div class="container">
+
 <header>
-
-    <h1>🧠 BrainDump</h1>
-
-    <p>Get it out of your head. Get it organized.</p>
-
-</header>
-
-
-<div class="top-bar">
-
-    <div class="stats" id="stats">
-        0 thoughts captured
+    <div>
+        <div class="logo">🧠 BrainDump</div>
+        <div class="subtitle">
+            Get it out of your head. Organize what matters.
+        </div>
     </div>
 
-    <button
-        class="theme-button"
-        onclick="toggleDarkMode()">
+    <div class="header-buttons">
+        <button class="icon-btn" onclick="requestNotifications()" title="Enable notifications">
+            🔔
+        </button>
 
-        🌙 Dark Mode
+        <button class="icon-btn" onclick="toggleDarkMode()" title="Dark mode">
+            🌙
+        </button>
+    </div>
+</header>
 
-    </button>
+<section class="dump-section">
+
+<textarea id="thoughtInput"
+placeholder="What's on your mind? Write anything..."></textarea>
+
+<button class="add-thought" onclick="addThought()">
+    + Add Thought
+</button>
+
+</section>
+
+<input
+    id="searchInput"
+    class="search"
+    placeholder="🔎 Search your thoughts..."
+    oninput="renderAll()"
+>
+
+<div class="stats">
+
+<div class="stat">
+    <div class="stat-number" id="totalCount">0</div>
+    <div class="stat-label">Total Thoughts</div>
+</div>
+
+<div class="stat">
+    <div class="stat-number" id="completedCount">0</div>
+    <div class="stat-label">Completed</div>
+</div>
+
+<div class="stat">
+    <div class="stat-number" id="reminderCount">0</div>
+    <div class="stat-label">Reminders</div>
+</div>
 
 </div>
 
-
-<div class="container">
-
-    <!-- BRAIN DUMP -->
-
-    <div class="dump-box">
-
-        <h2>What's on your mind?</h2>
-
-        <textarea
-            id="thoughtInput"
-            placeholder="Type anything... a task, idea, reminder, shopping item, school thought..."
-        ></textarea>
-
-        <button
-            class="add-button"
-            onclick="addThought()">
-
-            + Add Thought
-
-        </button>
-
-    </div>
-
-
-    <!-- SEARCH -->
-
-    <div class="search-box">
-
-        <input
-            type="text"
-            id="searchInput"
-            placeholder="🔍 Search your thoughts..."
-            oninput="displayThoughts()"
-        >
-
-    </div>
-
-
-    <!-- CATEGORIES -->
-
-    <div
-        class="categories"
-        id="categoriesContainer">
-
-    </div>
-
-
-    <footer>
-        BrainDump • Clear your mind, one thought at a time 🧠
-    </footer>
+<div class="categories" id="categories"></div>
 
 </div>
 
 
 <!-- EDIT THOUGHT MODAL -->
 
-<div
-    class="modal"
-    id="editThoughtModal">
+<div class="modal" id="editModal">
 
-    <div class="modal-content">
+<div class="modal-box">
 
-        <h2>✏️ Edit Thought</h2>
+<h2>✏️ Edit Thought</h2>
 
-        <textarea
-            id="editText"
-            class="modal-input"
-            style="min-height:120px; resize:vertical;"
-        ></textarea>
+<label>Thought</label>
 
+<textarea id="editText" style="min-height:100px;"></textarea>
 
-        <label class="modal-label">
-            Category
-        </label>
+<label>Category</label>
 
-        <select
-            id="editCategory"
-            class="modal-input">
+<select id="editCategory"></select>
 
-        </select>
+<label>Reminder Date</label>
 
+<input type="date" id="editDate">
 
-        <div class="modal-buttons">
+<label>Reminder Time</label>
 
-            <button
-                class="cancel-button"
-                onclick="closeModal('editThoughtModal')">
+<input type="time" id="editTime">
 
-                Cancel
+<label>Repeat</label>
 
-            </button>
+<select id="editRepeat">
 
+<option value="none">No repeat</option>
+<option value="daily">Every day</option>
+<option value="weekly">Every week</option>
+<option value="weekdays">Weekdays</option>
 
-            <button
-                class="save-button"
-                onclick="saveEditedThought()">
+</select>
 
-                Save Changes
+<div class="modal-buttons">
 
-            </button>
+<button class="secondary" onclick="closeEditModal()">
+Cancel
+</button>
 
-        </div>
+<button class="primary" onclick="saveThought()">
+Save Changes
+</button>
 
-    </div>
+</div>
 
+</div>
 </div>
 
 
 <!-- CATEGORY MODAL -->
 
-<div
-    class="modal"
-    id="categoryModal">
+<div class="modal" id="categoryModal">
 
-    <div class="modal-content">
+<div class="modal-box">
 
-        <h2 id="categoryModalTitle">
-            ➕ Add Category
-        </h2>
+<h2 id="categoryModalTitle">Add Category</h2>
 
+<label>Category Name</label>
 
-        <label class="modal-label">
-            Category name
-        </label>
+<input
+    id="categoryName"
+    placeholder="e.g. Work"
+/>
 
-        <input
-            type="text"
-            id="categoryName"
-            class="modal-input"
-            placeholder="e.g. Work, Fitness, Personal"
-        >
+<label>Emoji</label>
 
+<input
+    id="categoryEmoji"
+    placeholder="💼"
+    maxlength="4"
+/>
 
-        <label class="modal-label">
-            Emoji
-        </label>
+<div class="modal-buttons">
 
-        <input
-            type="text"
-            id="categoryEmoji"
-            class="modal-input"
-            maxlength="2"
-            placeholder="💼"
-        >
+<button class="secondary" onclick="closeCategoryModal()">
+Cancel
+</button>
 
+<button class="primary" onclick="saveCategory()">
+Save
+</button>
 
-        <div class="modal-buttons">
+</div>
 
-            <button
-                class="cancel-button"
-                onclick="closeModal('categoryModal')">
-
-                Cancel
-
-            </button>
-
-
-            <button
-                class="save-button"
-                onclick="saveCategory()">
-
-                Save Category
-
-            </button>
-
-        </div>
-
-    </div>
-
+</div>
 </div>
 
 
 <script>
 
-/* =====================================================
-   DEFAULT CATEGORIES
-===================================================== */
-
 const defaultCategories = [
-
-    {
-        id: "tasks",
-        name: "Tasks",
-        emoji: "📝"
-    },
-
-    {
-        id: "shopping",
-        name: "Shopping",
-        emoji: "🛒"
-    },
-
-    {
-        id: "ideas",
-        name: "Ideas",
-        emoji: "💡"
-    },
-
-    {
-        id: "reminders",
-        name: "Reminders",
-        emoji: "📅"
-    },
-
-    {
-        id: "school",
-        name: "School",
-        emoji: "📚"
-    },
-
-    {
-        id: "notes",
-        name: "Notes",
-        emoji: "📌"
-    }
-
+    {id:"tasks", name:"Tasks", emoji:"✅"},
+    {id:"shopping", name:"Shopping", emoji:"🛒"},
+    {id:"ideas", name:"Ideas", emoji:"💡"},
+    {id:"reminders", name:"Reminders", emoji:"🔔"},
+    {id:"school", name:"School", emoji:"📚"},
+    {id:"notes", name:"Notes", emoji:"📝"}
 ];
 
-
-/* =====================================================
-   LOAD DATA
-===================================================== */
+let thoughts =
+    JSON.parse(localStorage.getItem("brainDumpThoughts")) || [];
 
 let categories =
-    JSON.parse(
-        localStorage.getItem("brainDumpCategories")
-    ) || defaultCategories;
-
-
-let thoughts =
-    JSON.parse(
-        localStorage.getItem("brainDumpThoughts")
-    ) || [];
-
+    JSON.parse(localStorage.getItem("brainDumpCategories")) ||
+    defaultCategories;
 
 let editingThoughtId = null;
-
 let editingCategoryId = null;
 
 
-
-/* =====================================================
-   SAVE DATA
-===================================================== */
-
-function saveThoughts() {
-
+function saveData() {
     localStorage.setItem(
         "brainDumpThoughts",
         JSON.stringify(thoughts)
     );
 
-}
-
-
-function saveCategories() {
-
     localStorage.setItem(
         "brainDumpCategories",
         JSON.stringify(categories)
     );
-
 }
 
 
+function createId() {
+    return Date.now().toString() +
+           Math.random().toString(16).slice(2);
+}
 
-/* =====================================================
-   ADD THOUGHT
-===================================================== */
 
 function addThought() {
 
     const input =
-        document.getElementById(
-            "thoughtInput"
-        );
+        document.getElementById("thoughtInput");
 
     const text =
         input.value.trim();
 
+    if (!text) return;
 
-    if (text === "") {
-        return;
-    }
+    const category =
+        autoCategory(text);
 
-
-    const thought = {
-
-        id: Date.now(),
-
+    thoughts.push({
+        id: createId(),
         text: text,
-
-        category: categorize(text),
-
-        completed: false
-
-    };
-
-
-    thoughts.push(thought);
-
-    saveThoughts();
+        category: category,
+        done: false,
+        reminderDate: "",
+        reminderTime: "",
+        repeat: "none"
+    });
 
     input.value = "";
 
-    displayThoughts();
-
+    saveData();
+    renderAll();
 }
 
 
+function autoCategory(text) {
 
-/* =====================================================
-   AUTOMATIC CATEGORY
-===================================================== */
+    const lower = text.toLowerCase();
 
-function categorize(text) {
+    const rules = {
+        tasks: ["finish", "do", "complete", "assignment", "homework", "task"],
+        shopping: ["buy", "shop", "purchase", "groceries", "need to get"],
+        ideas: ["idea", "create", "build", "app idea", "project"],
+        reminders: ["remember", "remind", "appointment", "call"],
+        school: ["school", "exam", "test", "quiz", "teacher", "class", "homework"]
+    };
 
-    const lower =
-        text.toLowerCase();
+    for (const category of categories) {
 
+        const keywords =
+            rules[category.id];
 
-    if (
-        categoryExists("shopping") &&
-        (
-            lower.includes("buy") ||
-            lower.includes("shopping") ||
-            lower.includes("purchase") ||
-            lower.includes("grocery") ||
-            lower.includes("groceries") ||
-            lower.includes("shampoo") ||
-            lower.includes("milk")
-        )
-    ) {
+        if (!keywords) continue;
 
-        return "shopping";
-
+        if (
+            keywords.some(word =>
+                lower.includes(word)
+            )
+        ) {
+            return category.id;
+        }
     }
 
+    const notes =
+        categories.find(c => c.id === "notes");
 
-    if (
-        categoryExists("ideas") &&
-        (
-            lower.includes("idea") ||
-            lower.includes("app idea") ||
-            lower.includes("create") ||
-            lower.includes("build") ||
-            lower.includes("maybe i could") ||
-            lower.includes("project idea")
-        )
-    ) {
-
-        return "ideas";
-
-    }
-
-
-    if (
-        categoryExists("school") &&
-        (
-            lower.includes("school") ||
-            lower.includes("homework") ||
-            lower.includes("assignment") ||
-            lower.includes("test") ||
-            lower.includes("exam") ||
-            lower.includes("teacher") ||
-            lower.includes("class")
-        )
-    ) {
-
-        return "school";
-
-    }
-
-
-    if (
-        categoryExists("reminders") &&
-        (
-            lower.includes("tomorrow") ||
-            lower.includes("tonight") ||
-            lower.includes("friday") ||
-            lower.includes("monday") ||
-            lower.includes("tuesday") ||
-            lower.includes("wednesday") ||
-            lower.includes("thursday") ||
-            lower.includes("saturday") ||
-            lower.includes("sunday") ||
-            lower.includes("next week") ||
-            lower.includes("remind")
-        )
-    ) {
-
-        return "reminders";
-
-    }
-
-
-    if (
-        categoryExists("tasks") &&
-        (
-            lower.includes("need to") ||
-            lower.includes("finish") ||
-            lower.includes("complete") ||
-            lower.includes("do ") ||
-            lower.includes("remember to") ||
-            lower.includes("have to")
-        )
-    ) {
-
-        return "tasks";
-
-    }
-
-
-    return categories[0].id;
-
+    return notes ? notes.id : categories[0].id;
 }
 
 
-
-/* =====================================================
-   CHECK CATEGORY
-===================================================== */
-
-function categoryExists(id) {
-
-    return categories.some(
-        category =>
-            category.id === id
-    );
-
-}
-
-
-
-/* =====================================================
-   DISPLAY EVERYTHING
-===================================================== */
-
-function displayThoughts() {
+function renderAll() {
 
     const container =
-        document.getElementById(
-            "categoriesContainer"
-        );
-
+        document.getElementById("categories");
 
     container.innerHTML = "";
 
-
     const search =
-        document.getElementById(
-            "searchInput"
-        )
+        document.getElementById("searchInput")
         .value
         .toLowerCase();
 
+    let visibleThoughts =
+        thoughts.filter(t =>
+            t.text.toLowerCase().includes(search)
+        );
 
-    categories.forEach(
-        category => {
+    categories.forEach(category => {
 
-            const card =
-                document.createElement(
-                    "div"
-                );
+        const card =
+            document.createElement("div");
 
-            card.className =
-                "category";
+        card.className = "category";
 
-
-            /* CATEGORY HEADER */
-
-            const header =
-                document.createElement(
-                    "div"
-                );
-
-            header.className =
-                "category-header";
-
-
-            const title =
-                document.createElement(
-                    "h3"
-                );
-
-            title.textContent =
-                `${category.emoji} ${category.name}`;
-
-
-            const menuButton =
-                document.createElement(
-                    "button"
-                );
-
-            menuButton.className =
-                "category-menu";
-
-            menuButton.textContent =
-                "⋮";
-
-            menuButton.onclick =
-                (event) => {
-
-                    event.stopPropagation();
-
-                    toggleCategoryMenu(
-                        category.id
-                    );
-
-                };
-
-
-            header.appendChild(
-                title
+        const categoryThoughts =
+            visibleThoughts.filter(
+                t => t.category === category.id
             );
 
-            header.appendChild(
-                menuButton
-            );
+        card.innerHTML = `
+            <div class="category-header">
 
+                <div class="category-title">
+                    <span>${category.emoji}</span>
+                    <span>${escapeHTML(category.name)}</span>
+                </div>
 
-            card.appendChild(
-                header
-            );
+                <button
+                    class="category-menu"
+                    onclick="openCategoryMenu('${category.id}', this)">
+                    ⋮
+                </button>
 
+            </div>
 
-            /* CATEGORY MENU */
+            <div id="thoughts-${category.id}">
+            </div>
+        `;
 
-            const menu =
-                document.createElement(
-                    "div"
+        container.appendChild(card);
+
+        const thoughtsContainer =
+            card.querySelector(`#thoughts-${category.id}`);
+
+        if (categoryThoughts.length === 0) {
+
+            thoughtsContainer.innerHTML =
+                `<div class="empty">Nothing here yet.</div>`;
+
+        } else {
+
+            categoryThoughts.forEach(thought => {
+
+                thoughtsContainer.appendChild(
+                    createThoughtElement(thought)
                 );
 
-            menu.className =
-                "category-actions";
-
-            menu.id =
-                `menu-${category.id}`;
-
-
-            const renameButton =
-                document.createElement(
-                    "button"
-                );
-
-            renameButton.textContent =
-                "✏️ Rename Category";
-
-            renameButton.onclick =
-                () =>
-                    openRenameCategory(
-                        category.id
-                    );
-
-
-            const deleteButton =
-                document.createElement(
-                    "button"
-                );
-
-            deleteButton.textContent =
-                "🗑️ Delete Category";
-
-            deleteButton.className =
-                "danger";
-
-            deleteButton.onclick =
-                () =>
-                    deleteCategory(
-                        category.id
-                    );
-
-
-            menu.appendChild(
-                renameButton
-            );
-
-            menu.appendChild(
-                deleteButton
-            );
-
-
-            card.appendChild(
-                menu
-            );
-
-
-            /* THOUGHTS */
-
-            let categoryThoughts =
-                thoughts.filter(
-                    thought =>
-                        thought.category ===
-                        category.id
-                );
-
-
-            if (search !== "") {
-
-                categoryThoughts =
-                    categoryThoughts.filter(
-                        thought =>
-                            thought.text
-                                .toLowerCase()
-                                .includes(search)
-                    );
-
-            }
-
-
-            if (
-                categoryThoughts.length === 0
-            ) {
-
-                const empty =
-                    document.createElement(
-                        "p"
-                    );
-
-                empty.className =
-                    "empty";
-
-                empty.textContent =
-                    "Nothing here yet.";
-
-                card.appendChild(
-                    empty
-                );
-
-            }
-
-
-            categoryThoughts.forEach(
-                thought => {
-
-                    const thoughtDiv =
-                        createThoughtElement(
-                            thought
-                        );
-
-                    card.appendChild(
-                        thoughtDiv
-                    );
-
-                }
-            );
-
-
-            container.appendChild(
-                card
-            );
-
+            });
         }
-    );
+    });
 
-
-    /* ADD CATEGORY CARD */
 
     const addCard =
-        document.createElement(
-            "div"
-        );
+        document.createElement("div");
 
-    addCard.className =
-        "add-category-card";
+    addCard.className = "add-category";
 
+    addCard.innerHTML =
+        "+ Add Category";
 
-    addCard.innerHTML = `
-        <button onclick="openAddCategory()">
-            ➕ Add Category
-        </button>
-    `;
+    addCard.onclick =
+        () => openCategoryModal();
 
-
-    container.appendChild(
-        addCard
-    );
-
+    container.appendChild(addCard);
 
     updateStats();
-
 }
 
 
-
-/* =====================================================
-   CREATE THOUGHT ELEMENT
-===================================================== */
-
-function createThoughtElement(
-    thought
-) {
+function createThoughtElement(thought) {
 
     const div =
-        document.createElement(
-            "div"
-        );
+        document.createElement("div");
 
     div.className =
-        "thought";
+        "thought" +
+        (thought.done ? " done" : "");
 
+    let reminderHTML = "";
 
-    if (
-        thought.completed
-    ) {
+    if (thought.reminderDate && thought.reminderTime) {
 
-        div.classList.add(
-            "completed"
-        );
-
+        reminderHTML = `
+            <div class="reminder">
+                🔔 ${formatReminder(thought)}
+            </div>
+        `;
     }
 
+    div.innerHTML = `
 
-    const content =
-        document.createElement(
-            "div"
-        );
+        <div class="thought-text">
+            ${escapeHTML(thought.text)}
+        </div>
 
-    content.className =
-        "thought-content";
+        ${reminderHTML}
 
+        <div class="thought-actions">
 
-    const text =
-        document.createElement(
-            "div"
-        );
+            <button
+                class="small-btn"
+                onclick="toggleDone('${thought.id}')">
+                ${thought.done ? "↩ Undo" : "✓ Done"}
+            </button>
 
-    text.className =
-        "thought-text";
+            <button
+                class="small-btn"
+                onclick="openEditModal('${thought.id}')">
+                ✏️ Edit
+            </button>
 
-    text.textContent =
-        thought.text;
+            <button
+                class="small-btn"
+                onclick="deleteThought('${thought.id}')">
+                🗑️ Delete
+            </button>
 
-
-    content.appendChild(
-        text
-    );
-
-
-    const actions =
-        document.createElement(
-            "div"
-        );
-
-    actions.className =
-        "actions";
-
-
-    /* DONE */
-
-    const doneButton =
-        document.createElement(
-            "button"
-        );
-
-    doneButton.className =
-        "small-button";
-
-    doneButton.textContent =
-        thought.completed
-            ? "↩ Undo"
-            : "✓ Done";
-
-    doneButton.onclick =
-        () =>
-            toggleComplete(
-                thought.id
-            );
-
-
-    /* EDIT */
-
-    const editButton =
-        document.createElement(
-            "button"
-        );
-
-    editButton.className =
-        "small-button";
-
-    editButton.textContent =
-        "✏️ Edit";
-
-    editButton.onclick =
-        () =>
-            openEditThought(
-                thought.id
-            );
-
-
-    /* DELETE */
-
-    const deleteButton =
-        document.createElement(
-            "button"
-        );
-
-    deleteButton.className =
-        "small-button delete";
-
-    deleteButton.textContent =
-        "🗑 Delete";
-
-    deleteButton.onclick =
-        () =>
-            deleteThought(
-                thought.id
-            );
-
-
-    actions.appendChild(
-        doneButton
-    );
-
-    actions.appendChild(
-        editButton
-    );
-
-    actions.appendChild(
-        deleteButton
-    );
-
-
-    div.appendChild(
-        content
-    );
-
-    div.appendChild(
-        actions
-    );
-
+        </div>
+    `;
 
     return div;
-
 }
 
 
+function formatReminder(thought) {
 
-/* =====================================================
-   EDIT THOUGHT
-===================================================== */
+    const date =
+        new Date(
+            thought.reminderDate +
+            "T" +
+            thought.reminderTime
+        );
 
-function openEditThought(id) {
+    let result =
+        date.toLocaleString([], {
+            month: "short",
+            day: "numeric",
+            hour: "numeric",
+            minute: "2-digit"
+        });
+
+    if (thought.repeat !== "none") {
+
+        const repeatNames = {
+            daily: "Every day",
+            weekly: "Every week",
+            weekdays: "Weekdays"
+        };
+
+        result +=
+            " • " +
+            repeatNames[thought.repeat];
+    }
+
+    return result;
+}
+
+
+function toggleDone(id) {
 
     const thought =
-        thoughts.find(
-            item =>
-                item.id === id
-        );
+        thoughts.find(t => t.id === id);
 
+    if (!thought) return;
 
-    if (!thought) {
-        return;
-    }
+    thought.done =
+        !thought.done;
 
-
-    editingThoughtId =
-        id;
-
-
-    document.getElementById(
-        "editText"
-    ).value =
-        thought.text;
-
-
-    const select =
-        document.getElementById(
-            "editCategory"
-        );
-
-
-    select.innerHTML = "";
-
-
-    categories.forEach(
-        category => {
-
-            const option =
-                document.createElement(
-                    "option"
-                );
-
-            option.value =
-                category.id;
-
-            option.textContent =
-                `${category.emoji} ${category.name}`;
-
-            select.appendChild(
-                option
-            );
-
-        }
-    );
-
-
-    select.value =
-        thought.category;
-
-
-    document.getElementById(
-        "editThoughtModal"
-    ).classList.add(
-        "show"
-    );
-
+    saveData();
+    renderAll();
 }
 
-
-
-/* =====================================================
-   SAVE EDITED THOUGHT
-===================================================== */
-
-function saveEditedThought() {
-
-    const thought =
-        thoughts.find(
-            item =>
-                item.id ===
-                editingThoughtId
-        );
-
-
-    if (!thought) {
-        return;
-    }
-
-
-    const newText =
-        document.getElementById(
-            "editText"
-        )
-        .value
-        .trim();
-
-
-    const newCategory =
-        document.getElementById(
-            "editCategory"
-        )
-        .value;
-
-
-    if (newText === "") {
-
-        alert(
-            "Please enter some text."
-        );
-
-        return;
-
-    }
-
-
-    thought.text =
-        newText;
-
-
-    thought.category =
-        newCategory;
-
-
-    saveThoughts();
-
-    closeModal(
-        "editThoughtModal"
-    );
-
-    displayThoughts();
-
-}
-
-
-
-/* =====================================================
-   DELETE THOUGHT
-===================================================== */
 
 function deleteThought(id) {
 
     thoughts =
         thoughts.filter(
-            thought =>
-                thought.id !== id
+            t => t.id !== id
         );
 
-
-    saveThoughts();
-
-    displayThoughts();
-
+    saveData();
+    renderAll();
 }
 
 
+function openEditModal(id) {
 
-/* =====================================================
-   COMPLETE THOUGHT
-===================================================== */
+    const thought =
+        thoughts.find(t => t.id === id);
 
-function toggleComplete(id) {
+    if (!thought) return;
+
+    editingThoughtId =
+        id;
+
+    document.getElementById("editText")
+        .value = thought.text;
+
+    document.getElementById("editDate")
+        .value = thought.reminderDate || "";
+
+    document.getElementById("editTime")
+        .value = thought.reminderTime || "";
+
+    document.getElementById("editRepeat")
+        .value = thought.repeat || "none";
+
+
+    const select =
+        document.getElementById("editCategory");
+
+    select.innerHTML = "";
+
+    categories.forEach(category => {
+
+        const option =
+            document.createElement("option");
+
+        option.value =
+            category.id;
+
+        option.textContent =
+            category.emoji +
+            " " +
+            category.name;
+
+        select.appendChild(option);
+    });
+
+    select.value =
+        thought.category;
+
+    document.getElementById("editModal")
+        .classList.add("show");
+}
+
+
+function closeEditModal() {
+
+    document.getElementById("editModal")
+        .classList.remove("show");
+
+    editingThoughtId = null;
+}
+
+
+function saveThought() {
 
     const thought =
         thoughts.find(
-            item =>
-                item.id === id
+            t => t.id === editingThoughtId
         );
 
+    if (!thought) return;
 
-    if (!thought) {
-        return;
-    }
+    thought.text =
+        document.getElementById("editText")
+            .value.trim();
 
+    thought.category =
+        document.getElementById("editCategory")
+            .value;
 
-    thought.completed =
-        !thought.completed;
+    thought.reminderDate =
+        document.getElementById("editDate")
+            .value;
 
+    thought.reminderTime =
+        document.getElementById("editTime")
+            .value;
 
-    saveThoughts();
+    thought.repeat =
+        document.getElementById("editRepeat")
+            .value;
 
-    displayThoughts();
+    if (!thought.text) return;
 
+    saveData();
+    closeEditModal();
+    renderAll();
 }
 
 
-
-/* =====================================================
-   ADD CATEGORY
-===================================================== */
-
-function openAddCategory() {
-
-    editingCategoryId =
-        null;
-
-
-    document.getElementById(
-        "categoryModalTitle"
-    ).textContent =
-        "➕ Add Category";
-
-
-    document.getElementById(
-        "categoryName"
-    ).value =
-        "";
-
-
-    document.getElementById(
-        "categoryEmoji"
-    ).value =
-        "";
-
-
-    document.getElementById(
-        "categoryModal"
-    ).classList.add(
-        "show"
-    );
-
-}
-
-
-
-/* =====================================================
-   RENAME CATEGORY
-===================================================== */
-
-function openRenameCategory(id) {
-
-    const category =
-        categories.find(
-            item =>
-                item.id === id
-        );
-
-
-    if (!category) {
-        return;
-    }
-
+function openCategoryModal(id = null) {
 
     editingCategoryId =
         id;
 
+    const title =
+        document.getElementById(
+            "categoryModalTitle"
+        );
 
-    document.getElementById(
-        "categoryModalTitle"
-    ).textContent =
-        "✏️ Rename Category";
+    if (id) {
 
+        const category =
+            categories.find(
+                c => c.id === id
+            );
 
-    document.getElementById(
-        "categoryName"
-    ).value =
-        category.name;
+        title.textContent =
+            "Rename Category";
 
+        document.getElementById(
+            "categoryName"
+        ).value =
+            category.name;
 
-    document.getElementById(
-        "categoryEmoji"
-    ).value =
-        category.emoji;
+        document.getElementById(
+            "categoryEmoji"
+        ).value =
+            category.emoji;
 
+    } else {
+
+        title.textContent =
+            "Add Category";
+
+        document.getElementById(
+            "categoryName"
+        ).value = "";
+
+        document.getElementById(
+            "categoryEmoji"
+        ).value = "📁";
+    }
 
     document.getElementById(
         "categoryModal"
-    ).classList.add(
-        "show"
-    );
-
+    ).classList.add("show");
 }
 
 
+function closeCategoryModal() {
 
-/* =====================================================
-   SAVE CATEGORY
-===================================================== */
+    document.getElementById(
+        "categoryModal"
+    ).classList.remove("show");
+
+    editingCategoryId =
+        null;
+}
+
 
 function saveCategory() {
 
     const name =
         document.getElementById(
             "categoryName"
-        )
-        .value
-        .trim();
-
+        ).value.trim();
 
     const emoji =
         document.getElementById(
             "categoryEmoji"
-        )
-        .value
-        .trim();
+        ).value.trim() ||
+        "📁";
 
+    if (!name) return;
 
-    if (name === "") {
-
-        alert(
-            "Please enter a category name."
-        );
-
-        return;
-
-    }
-
-
-    if (
-        editingCategoryId
-    ) {
+    if (editingCategoryId) {
 
         const category =
             categories.find(
-                item =>
-                    item.id ===
-                    editingCategoryId
+                c => c.id === editingCategoryId
             );
 
+        category.name =
+            name;
 
-        if (category) {
+        category.emoji =
+            emoji;
 
-            category.name =
-                name;
+    } else {
 
-            category.emoji =
-                emoji ||
-                "📁";
-
-        }
-
+        categories.push({
+            id: createId(),
+            name: name,
+            emoji: emoji
+        });
     }
 
-    else {
-
-        const newCategory = {
-
-            id:
-                "category-" +
-                Date.now(),
-
-            name:
-                name,
-
-            emoji:
-                emoji ||
-                "📁"
-
-        };
-
-
-        categories.push(
-            newCategory
-        );
-
-    }
-
-
-    saveCategories();
-
-    closeModal(
-        "categoryModal"
-    );
-
-    displayThoughts();
-
+    saveData();
+    closeCategoryModal();
+    renderAll();
 }
 
 
+function openCategoryMenu(id, button) {
 
-/* =====================================================
-   DELETE CATEGORY
-===================================================== */
+    document
+        .querySelectorAll(".category-menu-popup")
+        .forEach(p => p.remove());
+
+    const popup =
+        document.createElement("div");
+
+    popup.className =
+        "category-menu-popup";
+
+    popup.innerHTML = `
+
+        <button onclick="openCategoryModal('${id}')">
+            ✏️ Rename Category
+        </button>
+
+        <button onclick="deleteCategory('${id}')">
+            🗑️ Delete Category
+        </button>
+    `;
+
+    document.body.appendChild(popup);
+
+    const rect =
+        button.getBoundingClientRect();
+
+    popup.style.top =
+        (rect.bottom + window.scrollY) + "px";
+
+    popup.style.left =
+        (rect.left + window.scrollX - 120) + "px";
+}
+
 
 function deleteCategory(id) {
 
-    if (
-        categories.length <= 1
-    ) {
-
-        alert(
-            "You must keep at least one category."
-        );
-
+    if (categories.length <= 1) {
+        alert("You need at least one category.");
         return;
-
     }
-
 
     const category =
         categories.find(
-            item =>
-                item.id === id
+            c => c.id === id
         );
 
-
-    if (!category) {
-        return;
-    }
-
+    if (!category) return;
 
     const confirmed =
         confirm(
-            `Delete "${category.name}"?\n\nAny thoughts in this category will be moved to Notes.`
+            `Delete "${category.name}"? Thoughts in this category will be moved to another category.`
         );
 
+    if (!confirmed) return;
 
-    if (!confirmed) {
-        return;
-    }
-
-
-    /* FIND FALLBACK CATEGORY */
-
-    let fallback =
+    const replacement =
         categories.find(
-            item =>
-                item.id === "notes" &&
-                item.id !== id
+            c => c.id !== id
         );
 
+    thoughts.forEach(thought => {
 
-    if (!fallback) {
+        if (thought.category === id) {
 
-        fallback =
-            categories.find(
-                item =>
-                    item.id !== id
-            );
-
-    }
-
-
-    /* MOVE THOUGHTS */
-
-    thoughts.forEach(
-        thought => {
-
-            if (
-                thought.category === id
-            ) {
-
-                thought.category =
-                    fallback.id;
-
-            }
-
+            thought.category =
+                replacement.id;
         }
-    );
-
-
-    /* REMOVE CATEGORY */
+    });
 
     categories =
         categories.filter(
-            category =>
-                category.id !== id
+            c => c.id !== id
         );
 
-
-    saveCategories();
-
-    saveThoughts();
-
-    displayThoughts();
-
+    saveData();
+    renderAll();
 }
 
-
-
-/* =====================================================
-   CATEGORY MENU
-===================================================== */
-
-function toggleCategoryMenu(id) {
-
-    document
-        .querySelectorAll(
-            ".category-actions"
-        )
-        .forEach(
-            menu => {
-
-                if (
-                    menu.id !==
-                    `menu-${id}`
-                ) {
-
-                    menu.classList.remove(
-                        "show"
-                    );
-
-                }
-
-            }
-        );
-
-
-    const menu =
-        document.getElementById(
-            `menu-${id}`
-        );
-
-
-    if (menu) {
-
-        menu.classList.toggle(
-            "show"
-        );
-
-    }
-
-}
-
-
-
-/* =====================================================
-   CLOSE MODAL
-===================================================== */
-
-function closeModal(id) {
-
-    document.getElementById(
-        id
-    ).classList.remove(
-        "show"
-    );
-
-}
-
-
-
-/* =====================================================
-   CLOSE WHEN CLICKING OUTSIDE
-===================================================== */
-
-document
-    .querySelectorAll(
-        ".modal"
-    )
-    .forEach(
-        modal => {
-
-            modal.addEventListener(
-                "click",
-                function(event) {
-
-                    if (
-                        event.target ===
-                        this
-                    ) {
-
-                        closeModal(
-                            this.id
-                        );
-
-                    }
-
-                }
-            );
-
-        }
-    );
-
-
-
-/* =====================================================
-   DARK MODE
-===================================================== */
-
-function toggleDarkMode() {
-
-    document.body.classList.toggle(
-        "dark"
-    );
-
-
-    localStorage.setItem(
-        "brainDumpDarkMode",
-        document.body.classList.contains(
-            "dark"
-        )
-    );
-
-}
-
-
-if (
-    localStorage.getItem(
-        "brainDumpDarkMode"
-    ) === "true"
-) {
-
-    document.body.classList.add(
-        "dark"
-    );
-
-}
-
-
-
-/* =====================================================
-   STATS
-===================================================== */
 
 function updateStats() {
 
-    const total =
+    document.getElementById(
+        "totalCount"
+    ).textContent =
         thoughts.length;
 
-
-    const completed =
+    document.getElementById(
+        "completedCount"
+    ).textContent =
         thoughts.filter(
-            thought =>
-                thought.completed
+            t => t.done
         ).length;
 
-
     document.getElementById(
-        "stats"
+        "reminderCount"
     ).textContent =
-        `${total} thought${total === 1 ? "" : "s"} captured • ${completed} completed`;
-
+        thoughts.filter(
+            t =>
+                t.reminderDate &&
+                t.reminderTime
+        ).length;
 }
 
 
+function toggleDarkMode() {
 
-/* =====================================================
-   ENTER TO ADD
-===================================================== */
+    document.body.classList.toggle("dark");
 
-document
-    .getElementById(
-        "thoughtInput"
-    )
-    .addEventListener(
-        "keydown",
-        function(event) {
+    localStorage.setItem(
+        "brainDumpDarkMode",
+        document.body.classList.contains("dark")
+    );
+}
 
-            if (
-                event.key === "Enter" &&
-                !event.shiftKey
-            ) {
 
-                event.preventDefault();
+function loadDarkMode() {
 
-                addThought();
+    const dark =
+        localStorage.getItem(
+            "brainDumpDarkMode"
+        ) === "true";
 
+    if (dark) {
+        document.body.classList.add("dark");
+    }
+}
+
+
+function requestNotifications() {
+
+    if (!("Notification" in window)) {
+
+        alert(
+            "Notifications are not supported by this browser."
+        );
+
+        return;
+    }
+
+    Notification.requestPermission()
+        .then(permission => {
+
+            if (permission === "granted") {
+
+                new Notification("BrainDump", {
+                    body: "Notifications are now enabled!"
+                });
+
+            } else {
+
+                alert(
+                    "Notifications were not enabled."
+                );
             }
+        });
+}
 
+
+function escapeHTML(text) {
+
+    const div =
+        document.createElement("div");
+
+    div.textContent =
+        text;
+
+    return div.innerHTML;
+}
+
+
+/*
+-----------------------------------------
+PWA SERVICE WORKER
+-----------------------------------------
+*/
+
+if ("serviceWorker" in navigator) {
+
+    window.addEventListener(
+        "load",
+        () => {
+
+            navigator.serviceWorker
+                .register("./sw.js")
+                .then(() => {
+
+                    console.log(
+                        "BrainDump service worker registered."
+                    );
+
+                })
+                .catch(error => {
+
+                    console.error(
+                        "Service worker error:",
+                        error
+                    );
+
+                });
         }
     );
+}
 
 
+/*
+-----------------------------------------
+CHECK REMINDERS
+-----------------------------------------
+*/
 
-/* =====================================================
-   CLOSE CATEGORY MENUS WHEN CLICKING ELSEWHERE
-===================================================== */
+function checkReminders() {
 
-document.addEventListener(
-    "click",
-    function(event) {
+    const now =
+        new Date();
+
+    thoughts.forEach(thought => {
 
         if (
-            !event.target.closest(
-                ".category-menu"
-            ) &&
-            !event.target.closest(
-                ".category-actions"
-            )
+            !thought.reminderDate ||
+            !thought.reminderTime
         ) {
-
-            document
-                .querySelectorAll(
-                    ".category-actions"
-                )
-                .forEach(
-                    menu =>
-                        menu.classList.remove(
-                            "show"
-                        )
-                );
-
+            return;
         }
 
+        const reminderTime =
+            new Date(
+                thought.reminderDate +
+                "T" +
+                thought.reminderTime
+            );
+
+        const difference =
+            Math.abs(
+                now.getTime() -
+                reminderTime.getTime()
+            );
+
+        /*
+        Check within a 30-second window
+        so the same reminder is not
+        repeatedly triggered.
+        */
+
+        if (
+            difference < 30000 &&
+            !thought.lastNotified
+        ) {
+
+            sendReminderNotification(
+                thought
+            );
+
+            thought.lastNotified =
+                now.getTime();
+
+            saveData();
+
+            scheduleNextReminder(
+                thought
+            );
+        }
+    });
+}
+
+
+function sendReminderNotification(thought) {
+
+    if (
+        Notification.permission === "granted"
+    ) {
+
+        new Notification(
+            "🧠 BrainDump Reminder",
+            {
+                body: thought.text,
+                icon: "icon.png"
+            }
+        );
+
+    } else {
+
+        alert(
+            "🔔 BrainDump Reminder\n\n" +
+            thought.text
+        );
     }
+}
+
+
+function scheduleNextReminder(thought) {
+
+    if (
+        thought.repeat === "none"
+    ) {
+        return;
+    }
+
+    let date =
+        new Date(
+            thought.reminderDate +
+            "T" +
+            thought.reminderTime
+        );
+
+    if (
+        thought.repeat === "daily"
+    ) {
+
+        date.setDate(
+            date.getDate() + 1
+        );
+
+    } else if (
+        thought.repeat === "weekly"
+    ) {
+
+        date.setDate(
+            date.getDate() + 7
+        );
+
+    } else if (
+        thought.repeat === "weekdays"
+    ) {
+
+        do {
+
+            date.setDate(
+                date.getDate() + 1
+            );
+
+        } while (
+            date.getDay() === 0 ||
+            date.getDay() === 6
+        );
+    }
+
+    thought.reminderDate =
+        date.toISOString()
+            .split("T")[0];
+
+    thought.lastNotified =
+        null;
+}
+
+
+/*
+Run reminder checks regularly
+while the app is open.
+*/
+
+setInterval(
+    checkReminders,
+    30000
 );
 
 
-
-/* =====================================================
-   INITIAL DISPLAY
-===================================================== */
-
-displayThoughts();
+loadDarkMode();
+renderAll();
 
 </script>
 
 </body>
-
 </html>
+```
