@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -13,141 +14,329 @@
             padding: 0;
         }
 
-        body {
-            font-family: Arial, sans-serif;
-            background: #f3f0ff;
-            color: #29233d;
-            min-height: 100vh;
+        :root {
+            --bg: #f3f0ff;
+            --card: #ffffff;
+            --text: #29233d;
+            --muted: #77718a;
+            --primary: #6c4cc2;
+            --primary-dark: #5436a4;
+            --soft: #f1edff;
+            --border: #ddd5f5;
+            --danger: #d9534f;
         }
 
+        body.dark {
+            --bg: #171525;
+            --card: #242137;
+            --text: #f5f2ff;
+            --muted: #b9b3c9;
+            --primary: #9676e8;
+            --primary-dark: #7959ce;
+            --soft: #302a47;
+            --border: #49415f;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            transition: 0.3s;
+        }
+
+        /* HEADER */
+
         header {
-            background: #6c4cc2;
+            background: linear-gradient(135deg, #6c4cc2, #8b68df);
             color: white;
-            padding: 25px;
+            padding: 35px 20px;
             text-align: center;
         }
 
         header h1 {
-            font-size: 36px;
+            font-size: 42px;
+            margin-bottom: 8px;
         }
 
         header p {
-            margin-top: 8px;
-            opacity: 0.9;
+            font-size: 17px;
+            opacity: 0.95;
         }
+
+        /* TOP BAR */
+
+        .top-bar {
+            max-width: 1000px;
+            margin: 20px auto 0;
+            padding: 0 20px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .stats {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .theme-button {
+            background: var(--card);
+            color: var(--text);
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            padding: 9px 14px;
+            cursor: pointer;
+        }
+
+        /* MAIN */
 
         .container {
             width: 90%;
-            max-width: 900px;
-            margin: 30px auto;
+            max-width: 1000px;
+            margin: 25px auto 60px;
         }
 
+        /* DUMP BOX */
+
         .dump-box {
-            background: white;
-            padding: 25px;
-            border-radius: 18px;
-            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            background: var(--card);
+            padding: 30px;
+            border-radius: 22px;
+            box-shadow: 0 10px 30px rgba(60, 40, 100, 0.10);
         }
 
         .dump-box h2 {
+            font-size: 24px;
             margin-bottom: 15px;
         }
 
         textarea {
             width: 100%;
-            min-height: 130px;
-            padding: 15px;
-            border: 2px solid #d8d0f0;
-            border-radius: 12px;
+            min-height: 150px;
+            padding: 17px;
+
+            border: 2px solid var(--border);
+            border-radius: 14px;
+
             resize: vertical;
+
             font-size: 16px;
             font-family: inherit;
+
+            background: var(--card);
+            color: var(--text);
+
             outline: none;
         }
 
         textarea:focus {
-            border-color: #6c4cc2;
-        }
-
-        button {
-            border: none;
-            border-radius: 10px;
-            padding: 12px 20px;
-            font-size: 15px;
-            cursor: pointer;
+            border-color: var(--primary);
         }
 
         .add-button {
-            background: #6c4cc2;
+            background: var(--primary);
             color: white;
-            margin-top: 12px;
+            border: none;
+
+            margin-top: 13px;
+
+            padding: 13px 22px;
+
+            border-radius: 11px;
+
+            font-size: 15px;
+
+            cursor: pointer;
+
+            transition: 0.2s;
         }
 
         .add-button:hover {
-            background: #5739a5;
+            background: var(--primary-dark);
+            transform: translateY(-1px);
         }
+
+        /* SEARCH */
+
+        .search-box {
+            margin-top: 22px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 14px 17px;
+
+            border-radius: 12px;
+            border: 2px solid var(--border);
+
+            background: var(--card);
+            color: var(--text);
+
+            font-size: 15px;
+            outline: none;
+        }
+
+        .search-box input:focus {
+            border-color: var(--primary);
+        }
+
+        /* CATEGORIES */
 
         .categories {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 18px;
+
+            gap: 20px;
+
             margin-top: 25px;
         }
 
         .category {
-            background: white;
-            padding: 20px;
-            border-radius: 15px;
-            min-height: 120px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+            background: var(--card);
+
+            padding: 22px;
+
+            border-radius: 18px;
+
+            min-height: 145px;
+
+            box-shadow: 0 6px 20px rgba(60, 40, 100, 0.07);
+
+            border: 1px solid transparent;
+        }
+
+        .category:hover {
+            border-color: var(--border);
         }
 
         .category h3 {
-            margin-bottom: 12px;
+            margin-bottom: 15px;
+            font-size: 18px;
         }
+
+        /* THOUGHT */
 
         .thought {
             display: flex;
+
             justify-content: space-between;
             align-items: center;
-            background: #f6f3ff;
-            padding: 10px;
-            border-radius: 8px;
-            margin-bottom: 8px;
+
             gap: 10px;
+
+            background: var(--soft);
+
+            padding: 12px;
+
+            border-radius: 11px;
+
+            margin-bottom: 9px;
+
+            animation: appear 0.2s ease;
         }
 
-        .thought span {
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(5px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .thought-content {
+            flex: 1;
+        }
+
+        .thought-text {
             word-break: break-word;
+            line-height: 1.4;
         }
 
-        .delete-button {
-            background: #eee8ff;
-            color: #6c4cc2;
-            padding: 6px 10px;
-            flex-shrink: 0;
+        .completed .thought-text {
+            text-decoration: line-through;
+            opacity: 0.55;
         }
 
-        .delete-button:hover {
-            background: #e1d8ff;
+        .actions {
+            display: flex;
+            gap: 5px;
+        }
+
+        .small-button {
+            border: none;
+
+            background: transparent;
+
+            color: var(--primary);
+
+            padding: 6px 8px;
+
+            border-radius: 7px;
+
+            cursor: pointer;
+
+            font-size: 13px;
+        }
+
+        .small-button:hover {
+            background: rgba(108, 76, 194, 0.12);
+        }
+
+        .delete {
+            color: var(--danger);
         }
 
         .empty {
-            color: #888;
+            color: var(--muted);
             font-size: 14px;
         }
 
-        @media (max-width: 650px) {
-            .categories {
-                grid-template-columns: 1fr;
-            }
+        /* FOOTER */
+
+        footer {
+            text-align: center;
+            color: var(--muted);
+            font-size: 13px;
+            margin-top: 35px;
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 700px) {
 
             header h1 {
-                font-size: 30px;
+                font-size: 32px;
             }
 
             .container {
                 width: 94%;
+            }
+
+            .categories {
+                grid-template-columns: 1fr;
+            }
+
+            .top-bar {
+                padding: 0 15px;
+            }
+
+            .dump-box {
+                padding: 20px;
+            }
+
+            .thought {
+                align-items: flex-start;
+            }
+
+            .actions {
+                flex-direction: column;
             }
         }
     </style>
@@ -160,9 +349,26 @@
     <p>Get it out of your head. Get it organized.</p>
 </header>
 
+
+<div class="top-bar">
+
+    <div class="stats" id="stats">
+        0 thoughts captured
+    </div>
+
+    <button class="theme-button" onclick="toggleDarkMode()">
+        🌙 Dark Mode
+    </button>
+
+</div>
+
+
 <div class="container">
 
+    <!-- BRAIN DUMP -->
+
     <div class="dump-box">
+
         <h2>What's on your mind?</h2>
 
         <textarea
@@ -173,63 +379,122 @@
         <button class="add-button" onclick="addThought()">
             + Add Thought
         </button>
+
     </div>
+
+
+    <!-- SEARCH -->
+
+    <div class="search-box">
+
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="🔍 Search your thoughts..."
+            oninput="displayThoughts()"
+        >
+
+    </div>
+
+
+    <!-- CATEGORIES -->
 
     <div class="categories">
 
         <div class="category">
+
             <h3>📝 Tasks</h3>
+
             <div id="taskList"></div>
+
         </div>
 
+
         <div class="category">
+
             <h3>🛒 Shopping</h3>
+
             <div id="shoppingList"></div>
+
         </div>
 
+
         <div class="category">
+
             <h3>💡 Ideas</h3>
+
             <div id="ideaList"></div>
+
         </div>
 
+
         <div class="category">
+
             <h3>📅 Reminders</h3>
+
             <div id="reminderList"></div>
+
         </div>
 
+
         <div class="category">
+
             <h3>📚 School</h3>
+
             <div id="schoolList"></div>
+
         </div>
 
+
         <div class="category">
+
             <h3>📌 Notes</h3>
+
             <div id="noteList"></div>
+
         </div>
 
     </div>
 
+
+    <footer>
+        BrainDump • Clear your mind, one thought at a time 🧠
+    </footer>
+
 </div>
+
 
 <script>
 
-let thoughts = JSON.parse(localStorage.getItem("brainDumpThoughts")) || [];
+let thoughts =
+    JSON.parse(localStorage.getItem("brainDumpThoughts")) || [];
 
+
+
+/* ADD THOUGHT */
 
 function addThought() {
 
-    const input = document.getElementById("thoughtInput");
+    const input =
+        document.getElementById("thoughtInput");
 
-    const text = input.value.trim();
+    const text =
+        input.value.trim();
 
     if (text === "") {
         return;
     }
 
     const thought = {
+
         id: Date.now(),
+
         text: text,
-        category: categorize(text)
+
+        category: categorize(text),
+
+        completed: false
+
     };
 
     thoughts.push(thought);
@@ -239,31 +504,46 @@ function addThought() {
     input.value = "";
 
     displayThoughts();
+
 }
 
+
+
+/* CATEGORY DETECTION */
 
 function categorize(text) {
 
     const lower = text.toLowerCase();
 
+
     if (
         lower.includes("buy") ||
         lower.includes("shopping") ||
-        lower.includes("need to get") ||
-        lower.includes("purchase")
+        lower.includes("purchase") ||
+        lower.includes("grocery") ||
+        lower.includes("groceries") ||
+        lower.includes("get shampoo") ||
+        lower.includes("get milk")
     ) {
+
         return "shopping";
+
     }
+
 
     if (
         lower.includes("idea") ||
-        lower.includes("app") ||
-        lower.includes("maybe") ||
+        lower.includes("app idea") ||
         lower.includes("create") ||
-        lower.includes("build")
+        lower.includes("build") ||
+        lower.includes("maybe i could") ||
+        lower.includes("project idea")
     ) {
+
         return "ideas";
+
     }
+
 
     if (
         lower.includes("school") ||
@@ -271,13 +551,19 @@ function categorize(text) {
         lower.includes("assignment") ||
         lower.includes("test") ||
         lower.includes("exam") ||
-        lower.includes("project")
+        lower.includes("project") ||
+        lower.includes("teacher") ||
+        lower.includes("class")
     ) {
+
         return "school";
+
     }
+
 
     if (
         lower.includes("tomorrow") ||
+        lower.includes("tonight") ||
         lower.includes("friday") ||
         lower.includes("monday") ||
         lower.includes("tuesday") ||
@@ -285,115 +571,434 @@ function categorize(text) {
         lower.includes("thursday") ||
         lower.includes("saturday") ||
         lower.includes("sunday") ||
+        lower.includes("next week") ||
         lower.includes("remind")
     ) {
+
         return "reminders";
+
     }
+
 
     if (
         lower.includes("need to") ||
         lower.includes("finish") ||
-        lower.includes("do ") ||
         lower.includes("complete") ||
-        lower.includes("remember to")
+        lower.includes("do ") ||
+        lower.includes("remember to") ||
+        lower.includes("have to")
     ) {
+
         return "tasks";
+
     }
+
 
     return "notes";
 }
 
 
+
+/* SAVE */
+
 function saveThoughts() {
+
     localStorage.setItem(
         "brainDumpThoughts",
         JSON.stringify(thoughts)
     );
+
 }
 
+
+
+/* DISPLAY */
 
 function displayThoughts() {
 
     const lists = {
-        tasks: document.getElementById("taskList"),
-        shopping: document.getElementById("shoppingList"),
-        ideas: document.getElementById("ideaList"),
-        reminders: document.getElementById("reminderList"),
-        school: document.getElementById("schoolList"),
-        notes: document.getElementById("noteList")
+
+        tasks:
+            document.getElementById("taskList"),
+
+        shopping:
+            document.getElementById("shoppingList"),
+
+        ideas:
+            document.getElementById("ideaList"),
+
+        reminders:
+            document.getElementById("reminderList"),
+
+        school:
+            document.getElementById("schoolList"),
+
+        notes:
+            document.getElementById("noteList")
+
     };
+
 
     Object.values(lists).forEach(list => {
+
         list.innerHTML = "";
+
     });
 
+
+    const search =
+        document.getElementById("searchInput")
+            .value
+            .toLowerCase();
+
+
     const emptyMessages = {
+
         tasks: "No tasks yet.",
+
         shopping: "No shopping items yet.",
+
         ideas: "No ideas yet.",
+
         reminders: "No reminders yet.",
+
         school: "No school items yet.",
+
         notes: "No notes yet."
+
     };
+
 
     Object.keys(lists).forEach(category => {
 
-        const categoryThoughts =
-            thoughts.filter(thought => thought.category === category);
+        let categoryThoughts =
+            thoughts.filter(
+                thought =>
+                    thought.category === category
+            );
+
+
+        if (search !== "") {
+
+            categoryThoughts =
+                categoryThoughts.filter(
+                    thought =>
+                        thought.text
+                            .toLowerCase()
+                            .includes(search)
+                );
+
+        }
+
 
         if (categoryThoughts.length === 0) {
 
-            const empty = document.createElement("p");
+            const empty =
+                document.createElement("p");
 
             empty.className = "empty";
 
-            empty.textContent = emptyMessages[category];
+            empty.textContent =
+                emptyMessages[category];
 
-            lists[category].appendChild(empty);
+            lists[category]
+                .appendChild(empty);
 
-        } else {
+            return;
 
-            categoryThoughts.forEach(thought => {
-
-                const div = document.createElement("div");
-
-                div.className = "thought";
-
-                const span = document.createElement("span");
-
-                span.textContent = thought.text;
-
-                const button = document.createElement("button");
-
-                button.textContent = "Delete";
-
-                button.className = "delete-button";
-
-                button.onclick = () => deleteThought(thought.id);
-
-                div.appendChild(span);
-                div.appendChild(button);
-
-                lists[category].appendChild(div);
-            });
         }
+
+
+        categoryThoughts.forEach(thought => {
+
+            const div =
+                document.createElement("div");
+
+            div.className =
+                "thought" +
+                (thought.completed
+                    ? " completed"
+                    : "");
+
+
+            const content =
+                document.createElement("div");
+
+            content.className =
+                "thought-content";
+
+
+            const text =
+                document.createElement("div");
+
+            text.className =
+                "thought-text";
+
+            text.textContent =
+                thought.text;
+
+
+            content.appendChild(text);
+
+
+            const actions =
+                document.createElement("div");
+
+            actions.className =
+                "actions";
+
+
+            /* COMPLETE BUTTON */
+
+            const completeButton =
+                document.createElement("button");
+
+            completeButton.className =
+                "small-button";
+
+            completeButton.textContent =
+                thought.completed
+                    ? "↩ Undo"
+                    : "✓ Done";
+
+            completeButton.onclick =
+                () => toggleComplete(thought.id);
+
+
+            /* EDIT BUTTON */
+
+            const editButton =
+                document.createElement("button");
+
+            editButton.className =
+                "small-button";
+
+            editButton.textContent =
+                "✏️ Edit";
+
+            editButton.onclick =
+                () => editThought(thought.id);
+
+
+            /* DELETE BUTTON */
+
+            const deleteButton =
+                document.createElement("button");
+
+            deleteButton.className =
+                "small-button delete";
+
+            deleteButton.textContent =
+                "🗑 Delete";
+
+            deleteButton.onclick =
+                () => deleteThought(thought.id);
+
+
+            actions.appendChild(
+                completeButton
+            );
+
+            actions.appendChild(
+                editButton
+            );
+
+            actions.appendChild(
+                deleteButton
+            );
+
+
+            div.appendChild(content);
+
+            div.appendChild(actions);
+
+
+            lists[category]
+                .appendChild(div);
+
+        });
+
     });
+
+
+    updateStats();
+
 }
 
 
-function deleteThought(id) {
 
-    thoughts = thoughts.filter(thought => thought.id !== id);
+/* EDIT */
+
+function editThought(id) {
+
+    const thought =
+        thoughts.find(
+            item => item.id === id
+        );
+
+    if (!thought) {
+        return;
+    }
+
+
+    const newText =
+        prompt(
+            "Edit your thought:",
+            thought.text
+        );
+
+
+    if (
+        newText === null ||
+        newText.trim() === ""
+    ) {
+        return;
+    }
+
+
+    thought.text =
+        newText.trim();
+
+
+    thought.category =
+        categorize(thought.text);
+
 
     saveThoughts();
 
     displayThoughts();
+
 }
 
+
+
+/* DELETE */
+
+function deleteThought(id) {
+
+    thoughts =
+        thoughts.filter(
+            thought =>
+                thought.id !== id
+        );
+
+    saveThoughts();
+
+    displayThoughts();
+
+}
+
+
+
+/* COMPLETE */
+
+function toggleComplete(id) {
+
+    const thought =
+        thoughts.find(
+            item => item.id === id
+        );
+
+    if (!thought) {
+        return;
+    }
+
+
+    thought.completed =
+        !thought.completed;
+
+
+    saveThoughts();
+
+    displayThoughts();
+
+}
+
+
+
+/* STATS */
+
+function updateStats() {
+
+    const stats =
+        document.getElementById("stats");
+
+    const total =
+        thoughts.length;
+
+    const completed =
+        thoughts.filter(
+            thought =>
+                thought.completed
+        ).length;
+
+
+    stats.textContent =
+        `${total} thought${total === 1 ? "" : "s"} captured • ${completed} completed`;
+
+}
+
+
+
+/* DARK MODE */
+
+function toggleDarkMode() {
+
+    document.body.classList.toggle("dark");
+
+    localStorage.setItem(
+        "brainDumpDarkMode",
+        document.body.classList.contains("dark")
+    );
+
+}
+
+
+
+/* LOAD DARK MODE */
+
+if (
+    localStorage.getItem(
+        "brainDumpDarkMode"
+    ) === "true"
+) {
+
+    document.body.classList.add("dark");
+
+}
+
+
+
+/* ENTER KEY */
+
+document
+    .getElementById("thoughtInput")
+    .addEventListener(
+        "keydown",
+        function(event) {
+
+            if (
+                event.key === "Enter" &&
+                !event.shiftKey
+            ) {
+
+                event.preventDefault();
+
+                addThought();
+
+            }
+
+        }
+    );
+
+
+
+/* INITIAL DISPLAY */
 
 displayThoughts();
 
 </script>
 
 </body>
+
 </html>
